@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 4 items
+
+../tests/test_outputs.py .F..                                            [100%]
+
+=================================== FAILURES ===================================
+___________________ test_success_criterion_2_total_requests ____________________
+
+    def test_success_criterion_2_total_requests():
+        """
+        Success criterion 2:
+        total_requests must equal the number of non-empty access-log entries.
+        """
+        report = read_report()
+        expected = read_expected_results()
+    
+>       assert report["total_requests"] == expected["total_requests"]
+E       assert 999 == 6
+
+/tests/test_outputs.py:67: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_success_criterion_1_report_format
+PASSED ../tests/test_outputs.py::test_success_criterion_3_unique_ips
+PASSED ../tests/test_outputs.py::test_success_criterion_4_top_path
+FAILED ../tests/test_outputs.py::test_success_criterion_2_total_requests - as...
+========================= 1 failed, 3 passed in 0.01s ==========================
